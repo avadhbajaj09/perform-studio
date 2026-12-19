@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="fr" class="dark scroll-smooth">
+<html lang="fr" class="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -45,6 +45,16 @@
       --bg-charcoal: #0E0E12;
       --bg-panel: #14141A;
       --accent-cobalt: #0057FF;
+      --header-height: 5rem;
+      scroll-padding-top: calc(var(--header-height) + 1px);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      html:not(.lenis-smooth) { scroll-behavior: smooth; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
     }
 
     html, body {
@@ -73,11 +83,13 @@
       top: 0;
       left: 0;
       height: 3px;
-      width: 0%;
+      width: 100%;
       background: linear-gradient(90deg, #0057FF 0%, #4D8EFF 100%);
       box-shadow: 0 0 14px rgba(0, 87, 255, 0.85);
       z-index: 100;
-      transition: width 0.06s linear;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.06s linear;
     }
 
     /* Kinetic Infinite Marquee */
@@ -152,6 +164,122 @@
       -webkit-backdrop-filter: blur(18px);
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
     }
+
+    .header-bar {
+      height: var(--header-height);
+    }
+
+    #mobile-menu {
+      max-height: calc(100dvh - var(--header-height));
+      overflow-y: auto;
+    }
+
+    @media (max-width: 639px) {
+      :root { --header-height: 4.25rem; }
+
+      .header-bar, .header-bar .header-controls { gap: 0.375rem; }
+      .header-bar .header-brand { gap: 0.5rem; }
+      .header-brand .brand-mark { width: 2.125rem; height: 2.125rem; font-size: 1rem; }
+      .header-brand .brand-name { font-size: clamp(0.78rem, 3.3vw, 1rem); letter-spacing: 0.04em; }
+      .header-brand .brand-location { font-size: 0.625rem; letter-spacing: 0.16em; }
+      .header-controls .language-switcher { padding: 2px; }
+      .language-switcher button { min-width: 2.25rem; min-height: 2.5rem; padding-inline: 0.375rem; }
+      #mobile-menu-btn {
+        display: grid;
+        place-items: center;
+        width: 2.75rem;
+        height: 2.75rem;
+        padding: 0;
+      }
+
+      #hero {
+        min-height: 0;
+        padding-block: 0;
+      }
+      .hero-media { bottom: auto; height: 100svh; }
+      #hero-bg-img {
+        height: 100%;
+        object-position: 55% center;
+        opacity: 0.85;
+        transform: none;
+        will-change: auto;
+      }
+      .hero-media .hero-gradient {
+        background: linear-gradient(180deg, rgba(6, 6, 8, 0.18) 0%, rgba(6, 6, 8, 0.46) 32%, rgba(6, 6, 8, 0.92) 68%, var(--bg-obsidian) 100%);
+      }
+      .hero-media .hero-gradient-side { display: none; }
+      .hero-intro {
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-end;
+        min-height: 100svh;
+        padding-top: clamp(8.5rem, 27svh, 15rem);
+        padding-bottom: 1.5rem;
+      }
+      .hero-intro h1 {
+        font-size: clamp(2.375rem, 11.65vw, 4.25rem);
+        line-height: 0.98;
+      }
+      .hero-intro p { margin-top: 1rem; }
+      .hero-intro .hero-address {
+        align-self: flex-start;
+        margin-bottom: 1rem;
+        padding: 0.4rem 0.65rem;
+      }
+      .hero-address [data-i18n] { font-size: 0.6875rem; letter-spacing: 0.12em; }
+      .hero-intro .hero-actions { gap: 0.625rem; margin-top: 1.25rem; }
+      .hero-actions a {
+        min-height: 3rem;
+        padding: 0.65rem 0.75rem;
+        font-size: 0.75rem;
+        text-align: center;
+      }
+
+      .hero-content .hero-stats {
+        gap: 0;
+        margin: 0 0 1.25rem;
+        padding: 0;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-radius: 1rem;
+        background: var(--bg-panel);
+      }
+      .hero-stats > div {
+        padding: 0.75rem;
+        border: 0;
+        border-radius: 0;
+        background: transparent;
+        backdrop-filter: none;
+      }
+      .hero-stats > div:nth-child(odd) { border-right: 1px solid rgba(255, 255, 255, 0.1); }
+      .hero-stats > div:nth-child(-n+2) { border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+
+      main > section[id]:not(#hero) { padding-block: 3.75rem; }
+      #studio .studio-photo { aspect-ratio: 4 / 3; }
+
+      #category-filters {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        scrollbar-width: none;
+        margin: -0.375rem -1rem 1rem;
+        padding: 0.5rem 1rem 0.75rem;
+      }
+      #category-filters button {
+        flex: 0 0 auto;
+        min-height: 2.75rem;
+        white-space: nowrap;
+      }
+      #category-filters .cobalt-glow { box-shadow: none; }
+      #card-deck { height: clamp(16rem, 75vw, 23rem); }
+      #services .deck-controls { margin-top: 1rem; padding: 0.75rem; }
+      #services-accordion .accordion-item > button { padding-inline: 0.875rem; gap: 0.625rem; }
+      .accordion-item .service-name { white-space: normal; overflow-wrap: anywhere; }
+      .accordion-item .service-info, .accordion-item .service-price { gap: 0.5rem; }
+      .accordion-item .service-price span { font-size: 0.95rem; }
+      .accordion-item .accordion-inner button { min-height: 2.75rem; }
+
+      #booking-form { padding: 1.125rem; }
+    }
   </style>
 </head>
 <body class="bg-obsidian text-white selection:bg-cobalt selection:text-white">
@@ -164,20 +292,20 @@
 
   <!-- ==================== STICKY GLASSMORPHIC HEADER ==================== -->
   <header class="fixed top-0 left-0 right-0 z-50 glass-nav">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+    <div class="header-bar max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
       <!-- Brand Logo -->
-      <a href="#hero" class="flex items-center gap-3 group">
-        <div class="w-10 h-10 rounded-xl bg-cobalt flex items-center justify-center font-anton text-xl tracking-wider text-white cobalt-glow group-hover:scale-105 transition-transform">
+      <a href="#hero" class="header-brand flex shrink-0 items-center gap-3 group">
+        <div class="brand-mark w-10 h-10 rounded-xl bg-cobalt flex items-center justify-center font-anton text-xl tracking-wider text-white cobalt-glow group-hover:scale-105 transition-transform">
           PS
         </div>
-        <div class="leading-none">
-          <div class="font-anton text-lg sm:text-xl tracking-wider uppercase text-white">PERFORM STUDIO</div>
-          <div class="font-barlow text-xs tracking-[0.24em] uppercase text-cobalt-glow font-semibold">GENÈVE · 1207</div>
+        <div class="leading-none whitespace-nowrap">
+          <div class="brand-name font-anton text-lg sm:text-xl tracking-wider uppercase text-white">PERFORM STUDIO</div>
+          <div class="brand-location font-barlow text-xs tracking-[0.24em] uppercase text-cobalt-glow font-semibold">GENÈVE · 1207</div>
         </div>
       </a>
 
       <!-- Desktop Navigation -->
-      <nav class="hidden md:flex items-center gap-8 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-300">
+      <nav class="hidden lg:flex items-center gap-4 xl:gap-8 text-xs font-semibold uppercase tracking-[0.18em] text-zinc-300">
         <a href="#studio" class="hover:text-white transition-colors" data-i18n="nav_studio">Le Studio</a>
         <a href="#services" class="hover:text-white transition-colors" data-i18n="nav_services">22 Services & Tarifs</a>
         <a href="#transformation" class="hover:text-white transition-colors" data-i18n="nav_method">Méthode</a>
@@ -186,9 +314,9 @@
       </nav>
 
       <!-- Right Controls: Language Switcher + CTA -->
-      <div class="flex items-center gap-3">
+      <div class="header-controls flex shrink-0 items-center gap-3">
         <!-- Bilingual FR / EN Toggle -->
-        <div class="flex items-center bg-panel border border-white/10 rounded-full p-1" role="group" aria-label="Language switcher">
+        <div class="language-switcher flex items-center bg-panel border border-white/10 rounded-full p-1" role="group" aria-label="Language switcher">
           <button id="btn-lang-fr" onclick="setLanguage('fr')" class="px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-cobalt text-white">
             FR
           </button>
@@ -197,12 +325,12 @@
           </button>
         </div>
 
-        <a href="#booking" class="hidden sm:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white text-xs font-bold uppercase tracking-wider transition-all cobalt-glow" data-i18n="nav_cta">
+        <a href="#booking" class="hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white text-xs font-bold uppercase tracking-wider transition-all cobalt-glow" data-i18n="nav_cta">
           Bilan Découverte
         </a>
 
         <!-- Mobile Menu Button -->
-        <button id="mobile-menu-btn" class="md:hidden p-2.5 rounded-xl bg-panel border border-white/10 text-zinc-200 hover:text-white" aria-label="Toggle Menu">
+        <button id="mobile-menu-btn" type="button" class="lg:hidden p-2.5 rounded-xl bg-panel border border-white/10 text-zinc-200 hover:text-white" aria-label="Menu" aria-expanded="false" aria-controls="mobile-menu">
           <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
           </svg>
@@ -211,64 +339,67 @@
     </div>
 
     <!-- Mobile Dropdown Drawer -->
-    <div id="mobile-menu" class="hidden md:hidden bg-charcoal/95 backdrop-blur-xl border-b border-white/10 px-6 py-5 space-y-4">
-      <a href="#studio" class="block text-sm font-semibold uppercase tracking-widest text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_studio">Le Studio</a>
-      <a href="#services" class="block text-sm font-semibold uppercase tracking-widest text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_services">22 Services & Tarifs</a>
-      <a href="#transformation" class="block text-sm font-semibold uppercase tracking-widest text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_method">Méthode</a>
-      <a href="#coach" class="block text-sm font-semibold uppercase tracking-widest text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_coach">Sylvain Delobel</a>
-      <a href="#booking" class="block w-full text-center px-5 py-3 rounded-xl bg-cobalt text-white text-xs font-bold uppercase tracking-widest" data-i18n="nav_cta">Bilan Découverte</a>
-    </div>
+    <nav id="mobile-menu" class="hidden lg:hidden bg-charcoal/95 backdrop-blur-xl border-b border-white/10 px-4 py-3">
+      <a href="#studio" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_studio">Le Studio</a>
+      <a href="#services" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_services">22 Services & Tarifs</a>
+      <a href="#transformation" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_method">Méthode</a>
+      <a href="#coach" class="flex min-h-11 items-center px-3 text-sm font-semibold uppercase tracking-wider text-zinc-200 hover:text-cobalt-glow" data-i18n="nav_coach">Sylvain Delobel</a>
+      <a href="#booking" class="mt-2 flex min-h-11 items-center justify-center px-4 py-3 rounded-xl bg-cobalt text-white text-xs font-bold uppercase tracking-wider" data-i18n="nav_cta">Bilan Découverte</a>
+    </nav>
   </header>
 
   <main>
     <!-- ==================== 1. HERO SECTION ==================== -->
     <section id="hero" class="relative min-h-screen flex flex-col justify-end pt-28 pb-12 sm:pb-16 overflow-hidden">
       <!-- Parallax Background Image -->
-      <div class="absolute inset-0 z-0 overflow-hidden">
+      <div class="hero-media absolute inset-0 z-0 overflow-hidden">
         <img
           id="hero-bg-img"
           src=""
+          fetchpriority="high"
           alt="Perform Studio Genève — Private Strength & Conditioning Studio"
           class="w-full h-[118%] object-cover object-center opacity-50 scale-105 will-change-transform"
         />
-        <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/35"></div>
-        <div class="absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/40 to-transparent"></div>
+        <div class="hero-gradient absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/65 to-obsidian/35"></div>
+        <div class="hero-gradient-side absolute inset-0 bg-gradient-to-r from-obsidian/90 via-obsidian/40 to-transparent"></div>
       </div>
 
       <!-- Hero Content -->
-      <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
-        <!-- Address Badge -->
-        <div class="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-panel/80 border border-white/15 backdrop-blur-md mb-6">
-          <span class="w-2 h-2 rounded-full bg-cobalt animate-pulse"></span>
-          <span class="font-barlow text-xs sm:text-sm tracking-[0.2em] uppercase text-zinc-200 font-semibold" data-i18n="hero_badge">
-            Avenue de Chamonix 7 · 1207 Genève · Studio Privé
-          </span>
-        </div>
+      <div class="hero-content relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
+        <div class="hero-intro">
+          <!-- Address Badge -->
+          <div class="hero-address inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-panel/80 border border-white/15 backdrop-blur-md mb-6">
+            <span class="w-2 h-2 shrink-0 rounded-full bg-cobalt motion-safe:animate-pulse"></span>
+            <span class="font-barlow text-xs sm:text-sm tracking-[0.2em] uppercase text-zinc-200 font-semibold" data-i18n="hero_badge">
+              Avenue de Chamonix 7 · 1207 Genève · Studio Privé
+            </span>
+          </div>
 
-        <!-- Oversized Anton Headline -->
-        <h1 class="font-anton uppercase tracking-tight leading-[0.92] text-5xl sm:text-7xl lg:text-[7.25rem] text-white max-w-5xl">
-          <span data-i18n="hero_title_1">FORGEZ VOTRE</span><br />
-          <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-cobalt-glow" data-i18n="hero_title_2">PERFORMANCE.</span>
-        </h1>
+          <!-- Oversized Anton Headline -->
+          <h1 class="font-anton uppercase tracking-tight leading-[0.92] text-5xl sm:text-7xl lg:text-[7.25rem] text-white max-w-5xl">
+            <span data-i18n="hero_title_1">FORGEZ VOTRE</span><br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-white via-zinc-200 to-cobalt-glow" data-i18n="hero_title_2">PERFORMANCE.</span>
+          </h1>
 
-        <p class="mt-6 max-w-2xl text-zinc-300 text-base sm:text-lg leading-relaxed" data-i18n="hero_subtitle">
-          Coaching sportif 1-to-1 d'élite au cœur des Eaux-Vives. Espace 100% privatisé, programmation athlétique sur-mesure et suivi 360° dirigé par Sylvain Delobel.
-        </p>
+          <p class="mt-6 max-w-2xl text-zinc-300 text-base sm:text-lg leading-relaxed" data-i18n="hero_subtitle">
+            Coaching sportif 1-to-1 d'élite au cœur des Eaux-Vives. Espace 100% privatisé, programmation athlétique sur-mesure et suivi 360° dirigé par Sylvain Delobel.
+          </p>
 
-        <!-- Dual CTAs -->
-        <div class="mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
-          <a href="#services" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white font-bold text-sm uppercase tracking-wider transition-all cobalt-glow">
-            <span data-i18n="hero_cta_1">Voir les 22 Services & Tarifs</span>
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
-          </a>
-          <a href="#booking" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-panel/80 hover:bg-white/10 border border-white/15 text-white font-bold text-sm uppercase tracking-wider backdrop-blur-md transition-all">
-            <span data-i18n="hero_cta_2">Bilan Découverte</span>
-            <svg class="w-4 h-4 text-cobalt-glow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-          </a>
+          <!-- Dual CTAs -->
+          <div class="hero-actions mt-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-4">
+            <a href="#services" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-cobalt hover:bg-cobalt-glow text-white font-bold text-sm uppercase tracking-wider transition-all cobalt-glow">
+              <span data-i18n="hero_cta_1">Voir les 22 Services & Tarifs</span>
+              <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"/></svg>
+            </a>
+            <a href="#booking" class="inline-flex items-center justify-center gap-3 px-7 py-4 rounded-xl bg-panel/80 hover:bg-white/10 border border-white/15 text-white font-bold text-sm uppercase tracking-wider backdrop-blur-md transition-all">
+              <span data-i18n="hero_cta_2">Bilan Découverte</span>
+              <svg class="w-4 h-4 shrink-0 text-cobalt-glow" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+            </a>
+          </div>
         </div>
 
         <!-- 4-Column Metrics Strip -->
-        <div class="mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="hero-stats mt-14 pt-8 border-t border-white/10 grid grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="p-4 rounded-2xl bg-panel/55 border border-white/10 backdrop-blur-md">
             <div class="font-anton text-3xl sm:text-4xl text-white">22</div>
             <div class="font-barlow uppercase tracking-widest text-xs sm:text-sm text-zinc-400 mt-1" data-i18n="metric_1">Prestations Sur-Mesure</div>
@@ -324,10 +455,11 @@
         </div>
 
         <!-- 16:9 Scroll-Scaling Image Frame -->
-        <div class="relative rounded-3xl overflow-hidden border border-white/10 bg-panel aspect-video shadow-2xl">
+        <div class="studio-photo relative rounded-3xl overflow-hidden border border-white/10 bg-panel aspect-video shadow-2xl">
           <img
             id="studio-showcase-img"
             src=""
+            loading="lazy"
             alt="Perform Studio Genève Interior"
             class="w-full h-full object-cover will-change-transform transition-transform duration-150 ease-out"
           />
@@ -373,12 +505,12 @@
             </div>
 
             <!-- Deck Navigation Controls -->
-            <div class="mt-6 flex items-center justify-between bg-panel border border-white/10 rounded-2xl p-4">
-              <div>
+            <div class="deck-controls mt-6 flex items-center justify-between gap-3 bg-panel border border-white/10 rounded-2xl p-4">
+              <div class="min-w-0">
                 <div class="text-xs font-barlow uppercase tracking-widest text-cobalt-glow font-bold" id="deck-category-label">COACHING PRIVÉ</div>
                 <div class="font-anton text-lg sm:text-xl text-white tracking-wide mt-0.5 truncate max-w-[210px] sm:max-w-[260px]" id="deck-title-label">Coaching Privé 1-to-1</div>
               </div>
-              <div class="flex items-center gap-2">
+              <div class="flex shrink-0 items-center gap-2">
                 <button id="deck-prev" class="w-11 h-11 rounded-xl bg-charcoal hover:bg-cobalt border border-white/10 flex items-center justify-center text-white transition-colors" aria-label="Previous service">
                   <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
                 </button>
@@ -409,13 +541,13 @@
         </div>
 
         <!-- Interactive Comparison Container -->
-        <div id="scanner-container" class="relative max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/15 aspect-[16/9] select-none cursor-ew-resize touch-none shadow-2xl">
+        <div id="scanner-container" class="relative max-w-5xl mx-auto rounded-3xl overflow-hidden border border-white/15 aspect-[16/9] select-none cursor-ew-resize touch-pan-y shadow-2xl">
           <!-- Base Layer: Full Color -->
-          <img id="scanner-color-img" src="" alt="Perform Studio Transformation Color" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
+          <img id="scanner-color-img" src="" loading="lazy" alt="Perform Studio Transformation Color" class="absolute inset-0 w-full h-full object-cover pointer-events-none" />
 
           <!-- Overlay Layer: High-Contrast B&W Clipped -->
           <div id="scanner-bw-layer" class="absolute inset-0 overflow-hidden pointer-events-none" style="clip-path: inset(0 50% 0 0);">
-            <img id="scanner-bw-img" src="" alt="Perform Studio Transformation Monochrome" class="w-full h-full object-cover grayscale contrast-125 brightness-75" />
+            <img id="scanner-bw-img" src="" loading="lazy" alt="Perform Studio Transformation Monochrome" class="w-full h-full object-cover grayscale contrast-125 brightness-75" />
           </div>
 
           <!-- Badges -->
@@ -445,7 +577,7 @@
           <!-- Portrait Card -->
           <div class="lg:col-span-5">
             <div class="relative rounded-3xl overflow-hidden border border-white/15 bg-panel aspect-[4/5] shadow-2xl group">
-              <img id="coach-portrait-img" src="" alt="Sylvain Delobel — Head Coach Perform Studio Genève" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
+              <img id="coach-portrait-img" src="" loading="lazy" alt="Sylvain Delobel — Head Coach Perform Studio Genève" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/20 to-transparent"></div>
               <div class="absolute bottom-6 left-6 right-6">
                 <div class="inline-block px-3 py-1 rounded-md bg-cobalt text-xs font-bold uppercase tracking-widest text-white mb-2">HEAD COACH & FOUNDER</div>
@@ -546,30 +678,30 @@
             <form id="booking-form" class="p-6 sm:p-10 rounded-3xl bg-panel border border-white/10 shadow-2xl space-y-5">
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_name">Nom Complet *</label>
-                  <input type="text" id="input-name" required placeholder="Alex Martin" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
+                  <label for="input-name" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_name">Nom Complet *</label>
+                  <input type="text" id="input-name" autocomplete="name" required placeholder="Alex Martin" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
                 </div>
                 <div>
-                  <label class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_email">Email *</label>
-                  <input type="email" id="input-email" required placeholder="alex@exemple.ch" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
+                  <label for="input-email" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_email">Email *</label>
+                  <input type="email" id="input-email" autocomplete="email" required placeholder="alex@exemple.ch" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
                 </div>
               </div>
 
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <div>
-                  <label class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_phone">Téléphone</label>
-                  <input type="tel" id="input-phone" placeholder="+41 79 000 00 00" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
+                  <label for="input-phone" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_phone">Téléphone</label>
+                  <input type="tel" id="input-phone" autocomplete="tel" placeholder="+41 79 000 00 00" class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors" />
                 </div>
-                <div>
-                  <label class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_service">Prestation Souhaitée (22 Services) *</label>
-                  <select id="booking-service-select" required class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white focus:outline-none focus:border-cobalt transition-colors">
+                <div class="min-w-0">
+                  <label for="booking-service-select" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_service">Prestation Souhaitée (22 Services) *</label>
+                  <select id="booking-service-select" required class="w-full max-w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white focus:outline-none focus:border-cobalt transition-colors">
                     <!-- Populated with all 22 services by JS -->
                   </select>
                 </div>
               </div>
 
               <div>
-                <label class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_message">Objectifs & Disponibilités</label>
+                <label for="input-message" class="block text-xs font-barlow uppercase tracking-widest text-zinc-400 font-bold mb-2" data-i18n="form_message">Objectifs & Disponibilités</label>
                 <textarea id="input-message" rows="4" placeholder="Prise de muscle, perte de poids, préparation physique, créneaux matin/soir..." class="w-full px-4 py-3.5 rounded-xl bg-obsidian border border-white/10 text-white placeholder-zinc-600 focus:outline-none focus:border-cobalt transition-colors"></textarea>
               </div>
 
@@ -588,8 +720,8 @@
 
   <!-- ==================== FOOTER ==================== -->
   <footer class="py-10 bg-obsidian border-t border-white/10">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-500">
-      <div class="flex items-center gap-2">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left text-xs text-zinc-500">
+      <div class="flex flex-wrap justify-center sm:justify-start items-center gap-2">
         <span class="font-anton text-white tracking-wider text-sm">PERFORM STUDIO GENÈVE</span>
         <span>· Avenue de Chamonix 7, 1207 Genève</span>
       </div>
@@ -816,6 +948,8 @@
     let currentCategory = 'all';
     let activeServiceId = 1;
     let scannerManuallyDragged = false;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const wideScreen = window.matchMedia('(min-width: 640px)');
 
     // Safe Image Loader with Fallback
     function applyImage(el, url) {
@@ -846,10 +980,14 @@
     // Render Category Pills
     function renderCategoryFilters() {
       const container = document.getElementById('category-filters');
+      const scrollLeft = container.scrollLeft;
+      const restoreFocus = container.contains(document.activeElement);
       container.innerHTML = CATEGORIES.map((c) => {
         const active = c.id === currentCategory;
         return `
           <button
+            type="button"
+            aria-pressed="${active}"
             onclick="selectCategory('${c.id}')"
             class="px-4 py-2.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-all border ${
               active
@@ -860,6 +998,8 @@
           </button>
         `;
       }).join('');
+      container.scrollLeft = scrollLeft;
+      if (restoreFocus) container.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
     }
 
     // Render 3D Tilted Photo Card Deck
@@ -893,7 +1033,7 @@
               class="deck-card bg-panel"
               style="z-index:${zIndex}; opacity:${opacity}; transform: translateY(${translateY}px) scale(${scale}) rotate(${rotate}deg);"
             >
-              <img src="${item.img}" onerror="this.src='${FALLBACK_IMG}'" alt="${item[currentLang].title}" class="w-full h-full object-cover" />
+              <img src="${item.img}" loading="lazy" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" alt="${item[currentLang].title}" class="w-full h-full object-cover" />
               <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/40 to-transparent"></div>
               <div class="absolute top-5 left-5 px-3.5 py-1.5 rounded-lg bg-cobalt text-white font-anton text-lg tracking-wider shadow-lg">
                 ${item.price}
@@ -941,16 +1081,16 @@
                 onclick="selectService(${s.id})"
                 class="w-full px-5 py-4 sm:px-6 sm:py-5 flex items-center justify-between gap-4 text-left"
               >
-                <div class="flex items-center gap-4 min-w-0">
+                <div class="service-info flex items-center gap-4 min-w-0">
                   <span class="font-barlow text-sm font-bold ${isActive ? 'text-cobalt-glow' : 'text-zinc-500'}">
                     ${String(s.id).padStart(2, '0')}
                   </span>
                   <div class="min-w-0">
-                    <div class="font-semibold text-sm sm:text-base text-white truncate">${s[currentLang].title}</div>
+                    <div class="service-name font-semibold text-sm sm:text-base text-white truncate">${s[currentLang].title}</div>
                     <div class="text-xs text-zinc-400 mt-0.5">${s.duration}</div>
                   </div>
                 </div>
-                <div class="flex items-center gap-3 shrink-0">
+                <div class="service-price flex items-center gap-3 shrink-0">
                   <span class="font-anton text-lg sm:text-xl tracking-wide ${isActive ? 'text-cobalt-glow' : 'text-white'}">
                     ${s.price}
                   </span>
@@ -1020,8 +1160,7 @@
     function bookService(id) {
       const select = document.getElementById('booking-service-select');
       select.value = String(id);
-      const bookingEl = document.getElementById('booking');
-      if (bookingEl) bookingEl.scrollIntoView({ behavior: 'smooth' });
+      document.getElementById('booking').scrollIntoView();
     }
 
     // Bilingual FR / EN Switcher
@@ -1032,6 +1171,8 @@
       // Update Toggle Buttons
       const btnFr = document.getElementById('btn-lang-fr');
       const btnEn = document.getElementById('btn-lang-en');
+      btnFr.setAttribute('aria-pressed', String(lang === 'fr'));
+      btnEn.setAttribute('aria-pressed', String(lang === 'en'));
       if (lang === 'fr') {
         btnFr.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all bg-cobalt text-white';
         btnEn.className = 'px-3 py-1 rounded-full text-xs font-bold tracking-wider transition-all text-zinc-400 hover:text-white';
@@ -1090,27 +1231,28 @@
       window.addEventListener('touchmove', (e) => {
         if (dragging && e.touches[0]) handleMove(e.touches[0].clientX);
       }, { passive: true });
-      window.addEventListener('touchend', () => {
-        dragging = false;
-      });
+      const stopDragging = () => { dragging = false; };
+      window.addEventListener('touchend', stopDragging);
+      window.addEventListener('touchcancel', stopDragging);
     }
 
     // Scroll Effects: Progress Bar, Hero Parallax, Studio Scale, Scanner Scroll Sync
     function handleScrollEffects() {
       const scrollY = window.scrollY;
       const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const progress = docHeight > 0 ? (scrollY / docHeight) * 100 : 0;
-      document.getElementById('scroll-progress').style.width = `${progress}%`;
+      const progress = docHeight > 0 ? Math.max(0, Math.min(1, scrollY / docHeight)) : 0;
+      document.getElementById('scroll-progress').style.transform = `scaleX(${progress})`;
+      if (reducedMotion.matches) return;
 
       // Hero Parallax
       const heroImg = document.getElementById('hero-bg-img');
-      if (heroImg && scrollY < window.innerHeight * 1.2) {
+      if (wideScreen.matches && scrollY < window.innerHeight * 1.2) {
         heroImg.style.transform = `translateY(${scrollY * 0.22}px) scale(1.06)`;
       }
 
       // Studio Showcase Subtle Scale
       const studioImg = document.getElementById('studio-showcase-img');
-      if (studioImg) {
+      if (wideScreen.matches) {
         const rect = studioImg.getBoundingClientRect();
         if (rect.top < window.innerHeight && rect.bottom > 0) {
           const ratio = 1 - Math.max(0, Math.min(1, rect.top / window.innerHeight));
@@ -1166,18 +1308,27 @@
       // Mobile Menu Toggle
       const menuBtn = document.getElementById('mobile-menu-btn');
       const mobileMenu = document.getElementById('mobile-menu');
-      menuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
-      mobileMenu.querySelectorAll('a').forEach((a) =>
-        a.addEventListener('click', () => mobileMenu.classList.add('hidden'))
-      );
+      function setMenuOpen(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        menuBtn.setAttribute('aria-expanded', String(open));
+      }
+      menuBtn.addEventListener('click', () => setMenuOpen(mobileMenu.classList.contains('hidden')));
+      mobileMenu.addEventListener('click', (event) => {
+        if (event.target.closest('a')) setMenuOpen(false);
+      });
+      document.querySelector('header').addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') {
+          setMenuOpen(false);
+          menuBtn.focus();
+        }
+      });
 
       // Initialize Lenis Smooth Scroll
       try {
         if (typeof Lenis !== 'undefined') {
           const lenis = new Lenis({
             duration: 1.15,
-            easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
-            smoothWheel: true,
+            virtualScroll: () => wideScreen.matches && !reducedMotion.matches,
           });
           function raf(time) {
             lenis.raf(time);
@@ -1190,6 +1341,13 @@
       }
 
       window.addEventListener('scroll', handleScrollEffects, { passive: true });
+      function refreshScrollEffects() {
+        document.getElementById('hero-bg-img').style.removeProperty('transform');
+        document.getElementById('studio-showcase-img').style.removeProperty('transform');
+        handleScrollEffects();
+      }
+      wideScreen.addEventListener('change', refreshScrollEffects);
+      reducedMotion.addEventListener('change', refreshScrollEffects);
       handleScrollEffects();
     });
   </script>
